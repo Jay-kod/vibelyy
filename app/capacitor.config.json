@@ -1,0 +1,8 @@
+{
+  "appId": "com.raven.pikit",
+  "appName": "Pikit",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pikit</string>
+    <string name="title_activity_main">Pikit</string>
+    <string name="package_name">com.raven.pikit</string>
+    <string name="custom_url_scheme">com.raven.pikit</string>
+</resources>

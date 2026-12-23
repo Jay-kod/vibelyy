@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pikit animated splash preview</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      .splash {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: hidden;
+        place-items: center;
+        background: linear-gradient(135deg, #d1fae5 0%, #ecfdf5 42%, #f8fffb 70%, #d1fae5 100%);
+      }
+
+      .splash::before {
+        position: absolute;
+        z-index: -1;
+        inset: -45%;
+        content: "";
+        background: linear-gradient(112deg, transparent 43%, rgb(255 255 255 / 0.76) 49%, rgb(167 243 208 / 0.34) 52%, transparent 59%);
+        transform: translateX(-55%) rotate(12deg);
+        animation: screen-sweep 2.8s ease-in-out infinite;
+      }
+
+      .splash::after {
+        position: absolute;
+        z-index: -1;
+        width: min(74vw, 300px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.34);
+        content: "";
+        filter: blur(2px);
+        animation: ambient-breathe 3.6s ease-in-out infinite;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translateY(-3vh);
+      }
+
+      .logo-halo {
+        position: relative;
+        display: grid;
+        width: 180px;
+        height: 180px;
+        place-items: center;
+      }
+
+      .logo-halo::before,
+      .logo-halo::after {
+        position: absolute;
+        inset: 14px;
+        border: 1px solid rgb(16 185 129 / 0.16);
+        border-radius: 50%;
+        content: "";
+        transform: scale(0.78);
+        opacity: 0;
+        animation: halo-expand 2.8s ease-out infinite;
+      }
+
+      .logo-halo::after {
+        animation-delay: 1.4s;
+      }
+
+      .logo-tile {
+        z-index: 1;
+        width: 124px;
+        height: 124px;
+        border-radius: 31px;
+        box-shadow: 0 18px 38px rgb(6 78 59 / 0.18);
+        opacity: 0;
+        animation: logo-arrive 850ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms forwards, logo-breathe 3.8s ease-in-out 1s infinite;
+      }
+
+      .route {
+        stroke-dasharray: 1 9;
+        stroke-dashoffset: 22;
+        animation: route-travel 850ms ease-out 620ms forwards;
+      }
+
+      .pin {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pin-arrive 650ms cubic-bezier(0.2, 0.9, 0.3, 1.35) 500ms both;
+      }
+
+      .wordmark {
+        display: flex;
+        margin: 20px 0 0;
+        font-size: clamp(42px, 12vw, 50px);
+        font-weight: 800;
+        letter-spacing: -0.06em;
+        line-height: 1;
+        opacity: 0;
+        transform: translateY(9px);
+        animation: wordmark-arrive 520ms ease-out 420ms forwards;
+      }
+
+      .wordmark span {
+        display: inline-block;
+        color: #0b6f50;
+        animation: letter-color 520ms ease-out both;
+      }
+
+      .wordmark span:nth-child(1) { animation-delay: 620ms; }
+      .wordmark span:nth-child(2) { animation-delay: 710ms; }
+      .wordmark span:nth-child(3) { animation-delay: 800ms; }
+      .wordmark span:nth-child(4) { animation-delay: 890ms; }
+      .wordmark span:nth-child(5) { animation-delay: 980ms; }
+
+      .loading-dots {
+        position: absolute;
+        bottom: max(34px, env(safe-area-inset-bottom));
+        display: flex;
+        gap: 8px;
+      }
+
+      .loading-dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #0b6f50;
+        animation: dot-pulse 1.1s ease-in-out infinite;
+      }
+
+      .loading-dots span:nth-child(2) {
+        animation-delay: 140ms;
+      }
+
+      .loading-dots span:nth-child(3) {
+        animation-delay: 280ms;
+      }
+
+      @keyframes screen-sweep {
+        0%, 12% { transform: translateX(-65%) rotate(12deg); }
+        68%, 100% { transform: translateX(65%) rotate(12deg); }
+      }
+
+      @keyframes ambient-breathe {
+        0%, 100% { transform: scale(0.88); opacity: 0.48; }
+        50% { transform: scale(1.08); opacity: 0.9; }
+      }
+
+      @keyframes halo-expand {
+        0% { transform: scale(0.78); opacity: 0.52; }
+        100% { transform: scale(1.2); opacity: 0; }
+      }
+
+      @keyframes logo-arrive {
+        to { opacity: 1; transform: translateY(0) scale(1); }
+        from { transform: translateY(20px) scale(0.84); }
+      }
+
+      @keyframes logo-breathe {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+
+      @keyframes route-travel {
+        to { stroke-dashoffset: 0; }
+      }
+
+      @keyframes pin-arrive {
+        from { opacity: 0; transform: translateY(-9px) scale(0.72); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes wordmark-arrive {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes letter-color {
+        from { color: #0b6f50; }
+        to { color: #064e3b; }
+      }
+
+      @keyframes dot-pulse {
+        0%, 60%, 100% { opacity: 0.35; transform: scale(0.78); }
+        30% { opacity: 1; transform: scale(1); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+
+        .logo-tile,
+        .wordmark {
+          opacity: 1;
+          transform: none;
+        }
+
+        .wordmark span {
+          color: #064e3b;
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="splash" aria-label="Pikit is starting">
+      <div class="brand">
+        <div class="logo-halo" aria-hidden="true">
+          <svg class="logo-tile" viewBox="0 0 196 196" role="presentation">
+            <rect width="196" height="196" rx="48" fill="#0b6f50"/>
+            <g fill="none" stroke="#ecfdf5" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+              <path d="m42 84 54-29 54 29-54 30-54-30Z"/>
+              <path d="M42 84v53l54 30 54-30V84"/>
+              <path d="M96 114v53"/>
+            </g>
+            <path class="route" d="M76 137c20 4 35-2 48-20" fill="none" stroke="#6ee7b7" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="6"/>
+            <path class="pin" d="M145 23c-18 0-32 14-32 32 0 24 32 54 32 54s32-30 32-54c0-18-14-32-32-32Z" fill="#ecfdf5"/>
+            <circle class="pin" cx="145" cy="55" r="9" fill="#0b6f50"/>
+          </svg>
+        </div>
+        <h1 class="wordmark" aria-label="Pikit">
+          <span aria-hidden="true">P</span>
+          <span aria-hidden="true">i</span>
+          <span aria-hidden="true">k</span>
+          <span aria-hidden="true">i</span>
+          <span aria-hidden="true">t</span>
+        </h1>
+      </div>
+      <div class="loading-dots" role="status" aria-label="Loading">
+        <span></span><span></span><span></span>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --app-header-background: #ecfdf5;
+  --loading-skeleton-base: #d1fae5;
+  --loading-skeleton-glow: rgb(255 255 255 / 0.82);
+  color-scheme: light;
+}
+
+:root.dark {
+  --app-header-background: #022c22;
+  --loading-skeleton-base: #14532d;
+  --loading-skeleton-glow: rgb(134 239 172 / 0.32);
+  color-scheme: dark;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--sat);
+  background-color: var(--app-header-background);
+  pointer-events: none;
+  z-index: 100;
+}
+
+body {
+  padding-top: var(--sat);
+  padding-bottom: var(--sab);
+  background-color: #f8fafc;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen-safe {
+  min-height: calc(100vh - var(--sat) - var(--sab));
+  min-height: calc(100dvh - var(--sat) - var(--sab));
+}
+
+p {
+  text-align: justify;
+}
+
+html.dark body {
+  background-color: #020617;
+}
+
+.app-shell-page {
+  min-height: calc(100dvh - 9.5rem - var(--sab));
+}
+
+.app-shell-content {
+  padding-bottom: calc(5.5rem + var(--sab));
+}
+
+html.pikit-keyboard-open [data-hide-when-keyboard] {
+  display: none !important;
+}
+
+.loading-skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--loading-skeleton-base);
+}
+
+:root.dark .loading-skeleton-block {
+  background-color: var(--loading-skeleton-base);
+}
+
+.loading-skeleton-block::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, var(--loading-skeleton-glow), transparent);
+  transform: translateX(-100%);
+  animation: pikit-skeleton-shimmer 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pikit-skeleton-shimmer {
+  to {
+    transform: translateX(200%);
+  }
+}
+
+.status-indicator-dot-attention {
+  background-color: #e11d48;
+  animation: pikit-status-pulse 1.15s ease-in-out infinite;
+}
+
+.status-indicator-dot-clear {
+  background-color: #059669;
+}
+
+.status-indicator-dot-unknown {
+  background-color: #94a3b8;
+}
+
+.account-card-motion {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.account-reveal-pending {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.account-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+@keyframes pikit-status-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+@media (hover: hover) {
+  .account-card-motion:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgb(15 23 42 / 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-skeleton-block::after {
+    animation: none;
+    display: none;
+  }
+
+  .status-indicator-dot-attention {
+    animation: none;
+  }
+
+  [data-motion-control],
+  [data-motion-control]:hover,
+  [data-motion-control]:active {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .account-card-motion,
+  .account-reveal-visible {
+    transition: none;
+  }
+
+  .account-card-motion:hover {
+    transform: none;
+  }
+
+  .account-reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+}

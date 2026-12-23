@@ -1,0 +1,86 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            api/package-lock.json
+
+      - name: Install customer app dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Build customer app
+        working-directory: app
+        env:
+          VITE_API_BASE_URL: https://api.example.invalid/api/v1
+        run: npm run build
+
+      - name: Reject a missing production API URL
+        working-directory: app
+        env:
+          VITE_API_BASE_URL: ''
+        run: |
+          if npm run build -- --outDir "$RUNNER_TEMP/pikit-missing-api"; then
+            echo "Production build accepted a missing API URL." >&2
+            exit 1
+          fi
+
+      - name: Reject a local production API URL
+        working-directory: app
+        env:
+          VITE_API_BASE_URL: http://10.0.2.2:8001/api/v1
+        run: |
+          if npm run build -- --outDir "$RUNNER_TEMP/pikit-local-api"; then
+            echo "Production build accepted an emulator API URL." >&2
+            exit 1
+          fi
+
+      - name: Install admin dependencies
+        working-directory: api
+        run: npm ci
+
+      - name: Build admin assets
+        working-directory: api
+        run: npm run build
+
+  backend-tests:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: testing
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: curl, dom, fileinfo, intl, mbstring, pdo_mysql, pdo_sqlite, xml
+          tools: composer:v2
+
+      - name: Install PHP dependencies
+        working-directory: api
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Generate a temporary test application key
+        working-directory: api
+        run: echo "APP_KEY=$(php artisan key:generate --show)" >> "$GITHUB_ENV"
+
+      - name: Run Laravel tests
+        working-directory: api
+        run: php artisan test

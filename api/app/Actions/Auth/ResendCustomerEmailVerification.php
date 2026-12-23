@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Actions\Auth;
+
+use App\Enums\UserRole;
+use App\Models\User;
+
+class ResendCustomerEmailVerification
+{
+    public function execute(string $email): void
+    {
+        $user = User::query()
+            ->where('email', strtolower(trim($email)))
+            ->whereIn('role', [UserRole::CUSTOMER->value, UserRole::RIDER->value])
+            ->first();
+
+        if ($user && ! $user->hasVerifiedEmail()) {
+            $user->sendEmailVerificationNotification();
+        }
+    }
+}

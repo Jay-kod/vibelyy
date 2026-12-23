@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="760" viewBox="0 0 360 760" role="img" aria-labelledby="title description">
+  <title id="title">Pikit splash screen concept</title>
+  <desc id="description">A pale mint splash screen with the Pikit parcel-and-route logo centered above the wordmark.</desc>
+  <rect width="360" height="760" fill="#ecfdf5"/>
+  <circle cx="180" cy="340" r="118" fill="#d1fae5" opacity=".58"/>
+
+  <g transform="translate(120 280) scale(.612)">
+    <rect width="196" height="196" rx="48" fill="#0b6f50"/>
+    <g fill="none" stroke="#ecfdf5" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">
+      <path d="m42 84 54-29 54 29-54 30-54-30Z"/>
+      <path d="M42 84v53l54 30 54-30V84"/>
+      <path d="M96 114v53"/>
+    </g>
+    <path d="M76 137c20 4 35-2 48-20" fill="none" stroke="#6ee7b7" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="6"/>
+    <path d="M145 23c-18 0-32 14-32 32 0 24 32 54 32 54s32-30 32-54c0-18-14-32-32-32Z" fill="#ecfdf5"/>
+    <circle cx="145" cy="55" r="9" fill="#0b6f50"/>
+  </g>
+
+  <text x="180" y="458" fill="#064e3b" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5" text-anchor="middle">Pikit</text>
+  <path d="M156 480h48" fill="none" stroke="#10b981" stroke-linecap="round" stroke-width="4"/>
+</svg>
